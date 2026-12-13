@@ -105,16 +105,16 @@ table {
 .dot-field {
   display: flex;
   align-items: center;
-  gap: 12px;
-  padding: 0 8px;
+  gap: 8px;
+  padding: 0 5px;
   min-width: 0;
 }
 
 .dot {
   display: inline-block;
-  flex: 0 0 19px;
-  width: 19px;
-  height: 19px;
+  flex: 0 0 18px;
+  width: 18px;
+  height: 18px;
   background: #000;
   border-radius: 50%;
 }
@@ -131,35 +131,7 @@ table {
   background: transparent;
 }
 
-/* 안내문 */
-.notice {
-  border: 5px solid black;
-  padding: 8px 10px;
-  font-size: 18px;
-  line-height: 1.5;
-  margin-bottom: 2px;
-}
-
-.notice-line {
-  display: flex;
-  align-items: flex-start;
-  gap: 12px;
-}
-
-.circle {
-  font-size: 14px;
-  line-height: 1.2;
-}
-
-.notice-check {
-  display: flex;
-  justify-content: flex-end;
-  align-items: center;
-  gap: 5px;
-  margin-top: 3px;
-  flex-shrink: 0;
-}
-
+/* 체크박스 */
 input[type=checkbox] {
   width: 23px;
   height: 23px;
@@ -173,7 +145,8 @@ input[type=checkbox] {
   justify-content: flex-end;
   align-items: center;
   gap: 6px;
-  margin: 1px 12px 1px;
+  margin: 6px 12px 1px;
+  font-weight: bold;
   font-size: 20px;
 }
 
@@ -185,7 +158,7 @@ input[type=checkbox] {
 /* 설명 */
 .description {
   font-size: 20px;
-  line-height: 1.6;
+  line-height: 1.5;
   text-align: justify;
   padding: 0 14px;
 }
@@ -222,8 +195,8 @@ input[type=checkbox] {
 }
 
 .privacy-table input[type=checkbox] {
-  width: 22px;
-  height: 22px;
+  width: 23px;
+  height: 23px;
 }
 
 /* 수신처 */
@@ -235,11 +208,11 @@ input[type=checkbox] {
 
 /* 서명 */
 .signature-area {
-  width: 50%;
+  width: 60%;
   min-width: 0;
   margin-left: auto;
   border: 4px solid black;
-  padding: 2px 5px 4px;
+  padding: 4px 10px 6px;
 }
 
 .date-row {
@@ -264,33 +237,61 @@ input[type=checkbox] {
 
 .sign-row {
   display: flex;
+  flex-wrap: nowrap;
   align-items: center;
   justify-content: space-between;
-  gap: 2px;
-  font-size: 20px;
+  gap: 6px;
+  font-size: 19px;
   font-weight: bold;
-  margin-top: 2px;
+  margin-top: 4px;
+  white-space: nowrap;
+}
+
+.sign-row span {
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .applicant {
-  width: 100px;
+  flex: 1 1 auto;
+  width: auto;
   min-width: 0;
   border: 0;
   border-bottom: 1px solid black;
-  font-size: 20px;
+  font-size: 19px;
   font-weight: bold;
   text-align: center;
   outline: none;
 }
 
+.signature-pad {
+  position: relative;
+  width: 100%;
+  margin-top: 4px;
+}
 .signature-canvas {
   display: block;
   width: 100%;
-  height: 60px;
+  height: 65px;
   border: 1px solid #aaa;
   background: #fff;
   touch-action: none;
-  margin-top: 2px;
+}
+.signature-guide {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: rgba(0, 0, 0, .28);
+  font-size: 24px;
+  font-weight: bold;
+  letter-spacing: 2px;
+  pointer-events: none;
+  user-select: none;
+}
+.signature-pad.has-signature .signature-guide {
+  display: none;
 }
 
 .signature-tools {
@@ -298,16 +299,6 @@ input[type=checkbox] {
   justify-content: flex-end;
   gap: 8px;
   margin-top: 5px;
-}
-
-.print-button {
-  display: block;
-  margin: 20px auto;
-  background: #111;
-  color: white;
-  padding: 13px 35px;
-  font-size: 18px;
-  cursor: pointer;
 }
 
 /* =================================
@@ -347,20 +338,20 @@ input[type=checkbox] {
   }
 
   .header h1 {
-    font-size: 24px;
+    font-size: 21px;
     text-align: center;
   }
 
   .contact {
     width: 100%;
-    font-size: 16px;
-    line-height: 1.3;
+    font-size: 12px;
+    line-height: 1.5;
     text-align: right;
   }
 
   .section-title {
-  font-size: 24px;
-  margin: 20px 15px 6px;
+    font-size: 16px;
+    margin: 18px 3px 10px;
   }
 
   /* 메인 표 */
@@ -368,13 +359,13 @@ input[type=checkbox] {
     width: 100%;
     table-layout: fixed;
     border-width: 2px;
-    font-size: 20px;
+    font-size: 12px;
   }
 
   .main-table td {
     height: auto;
     padding: 5px 2px;
-    font-size: 20px;
+    font-size: 12px;
     overflow-wrap: anywhere;
   }
 
@@ -383,7 +374,7 @@ input[type=checkbox] {
   .dot-input,
   .applicant,
   .date-row input {
-    font-size: 20px !important;
+    font-size: 16px !important;
     min-height: 42px;
     height: 42px;
     padding: 5px;
@@ -408,27 +399,8 @@ input[type=checkbox] {
     height: 10px;
   }
 
-  /* 안내문 */
-  .notice {
-    border-width: 2px;
-    padding: 9px;
-    font-size: 18px;
-    line-height: 1.5;
-  }
-
-  .notice-line {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 5px;
-  }
-
-  .notice-check {
-    margin-left: auto;
-    font-size: 18px;
-  }
-
   .description {
-    font-size: 18px;
+    font-size: 13px;
     line-height: 1.8;
     padding: 0 4px;
   }
@@ -442,8 +414,8 @@ input[type=checkbox] {
   }
 
   .agree-top {
-    margin: 1px 12px 1px;
-    font-size: 20px;
+    margin: 12px 5px 20px;
+    font-size: 13px;
   }
 
   .agree-box {
@@ -457,34 +429,34 @@ input[type=checkbox] {
   }
 
   .privacy-title {
-    font-size: 22px;
+    font-size: 12px;
     margin: 8px 3px;
   }
 
   .privacy-table {
     width: 100%;
     table-layout: fixed;
-    font-size: 14px;
+    font-size: 10px;
   }
 
   .privacy-table th,
   .privacy-table td {
     padding: 5px 2px;
-    font-size: 14px;
-    line-height: 1.5;
+    font-size: 10px;
+    line-height: 1.6;
     word-break: normal;
     overflow-wrap: anywhere;
   }
 
   .privacy-table input[type=checkbox] {
-    width: 22px;
-    height: 22px;
+    width: 18px;
+    height: 18px;
   }
 
   .recipient {
-    font-size: 22px;
+    font-size: 15px;
     margin: 12px 4px;
-    line-height: 1.2;
+    line-height: 1.6;
   }
 
   /* 서명 */
@@ -497,20 +469,16 @@ input[type=checkbox] {
 
   .date-row {
     gap: 4px;
-  font-size: 20px;
-  font-weight: bold;
+    font-size: 13px;
   }
 
   .date-row input {
     width: 42px;
-  font-size: 20px;
-  font-weight: bold;
   }
 
   .sign-row {
-  font-size: 20px;
-  font-weight: bold;
-    flex-wrap: wrap;
+    font-size: 12px;
+    flex-wrap: nowrap;
   }
 
   .applicant {
@@ -530,14 +498,6 @@ input[type=checkbox] {
   .signature-tools button {
     min-height: 40px;
     font-size: 14px;
-  }
-
-  /* 인쇄 버튼 */
-  .print-button {
-    width: calc(100% - 20px);
-    margin: 12px auto;
-    font-size: 16px;
-    min-height: 48px;
   }
 }
 
@@ -596,7 +556,6 @@ input[type=checkbox] {
     overflow: visible;
   }
 
-  .print-button,
   .signature-tools {
     display: none !important;
   }
@@ -643,13 +602,10 @@ input[type=checkbox] {
   .action-buttons { display: none !important; }
 }
 
-
-
-
 /* 모바일에서도 A4 한 장 비율 유지 + 한 화면에 맞춤 */
 .page-frame {
   width: 870px;
-  height: 1231px;
+  height: 1160px;
   margin: 20px auto 0;
   position: relative;
 }
@@ -667,64 +623,73 @@ input[type=checkbox] {
     overflow-y: auto;
   }
   .page-frame {
-    width: calc(870px * var(--a4-scale, 0.4));
-    height: calc(1231px * var(--a4-scale, 0.4));
+    width: calc(870px * var(--fit-scale, 0.4));
+    height: calc(1160px * var(--fit-scale, 0.4));
     flex: 0 0 auto;
     margin: 6px auto 0;
   }
   .paper {
     width: 870px !important;
     max-width: none !important;
-    min-height: 1231px !important;
-    height: 1231px !important;
+    min-height: 1160px !important;
+    height: 1160px !important;
     margin: 0 !important;
-    padding: 28px 26px !important;
+    padding: 40px 30px !important;
     border: 1px solid #bbb !important;
     box-shadow: 0 1px 5px rgba(0,0,0,.08) !important;
     overflow: hidden !important;
-    transform: scale(var(--a4-scale, 0.4));
+    transform: scale(var(--fit-scale, 0.4));
     transform-origin: top left;
   }
-  /* 원본 A4 배치 유지, 글씨와 입력 내용은 선명하게 */
-  .header { margin: 0 24px 7px !important; }
-  .header h1 { font-size: 34px !important; }
-  .contact { font-size: 17px !important; line-height: 1.25 !important; }
-  .section-title { font-size: 22px !important; margin: 12px 12px 5px !important; }
-  .main-table { font-size: 20px !important; margin-bottom: 11px !important; }
-  .main-table td { height: 25px !important; padding: 2px !important; font-size: 19px !important; line-height: 1.25 !important; }
+  /* 기존 A4 배치 유지 */
+  .header {
+    flex-direction: row !important;
+    align-items: center !important;
+    gap: 0 !important;
+    margin: 0 30px 10px !important;
+  }
+  .header h1 { font-size: 30px !important; }
+  .contact {
+    width: auto !important;
+    font-size: 16px !important;
+    line-height: 1.3 !important;
+    text-align: right !important;
+  }
+  .section-title { font-size: 18px !important; margin: 16px 15px 8px !important; }
+  .main-table { border-width: 5px !important; font-size: 16px !important; margin-bottom: 14px !important; }
+  .main-table td { height: 24px !important; padding: 2px !important; font-size: 16px !important; }
   .field, .dot-input, .applicant, .date-row input {
-    height: 34px !important;
     min-height: 0 !important;
-    font-size: 20px !important;
+    height: 32px !important;
+    font-size: inherit !important;
     padding: 0 2px !important;
   }
-  .dot-field { gap: 9px !important; padding: 0 6px !important; }
-  .dot { flex-basis: 16px !important; width: 16px !important; height: 16px !important; }
-  .notice { padding: 6px 9px !important; font-size: 17px !important; line-height: 1.38 !important; }
-  .notice-line { flex-wrap: nowrap !important; gap: 8px !important; }
-  .description { font-size: 18px !important; line-height: 1.42 !important; padding: 0 8px !important; }
-  .agree-top { margin: 2px 8px 10px !important; font-size: 19px !important; }
-  .agree-box { padding: 3px 12px !important; }
-  input[type=checkbox] { width: 19px !important; height: 19px !important; min-height: 19px !important; }
-  .privacy { padding: 4px 10px 7px !important; }
-  .privacy-title { font-size: 19px !important; margin: 4px 10px 6px !important; }
-  .privacy-table { font-size: 15px !important; margin: 5px 0 !important; }
+  .dot-field { gap: 8px !important; padding: 0 5px !important; }
+  .dot { flex: 0 0 18px !important; width: 18px !important; height: 18px !important; }
+  .description { font-size: 15px !important; line-height: 1.6 !important; padding: 0 14px !important; }
+  .agree-top { margin: 8px 10px 12px !important; font-size: 16px !important; }
+  .agree-box { border-width: 5px !important; padding: 5px 18px !important; }
+  input[type=checkbox] { width: 20px !important; height: 20px !important; min-height: 20px !important; }
+  .privacy { padding: 5px 13px 8px !important; }
+  .privacy-title { font-size: 14px !important; margin: 5px 15px 8px !important; }
+  .privacy-table { font-size: 13px !important; margin: 6px 0 !important; }
   .privacy-table th, .privacy-table td {
-    padding: 3px 2px !important;
-    font-size: 15px !important;
-    line-height: 1.28 !important;
+    padding: 4px 3px !important;
+    font-size: 13px !important;
+    line-height: 1.3 !important;
     word-break: keep-all;
     overflow-wrap: anywhere;
   }
-  .privacy-table input[type=checkbox] { width: 18px !important; height: 18px !important; }
-  .recipient { font-size: 19px !important; margin: 6px 10px !important; line-height: 1.25 !important; }
-  .signature-area { width: 50% !important; border-width: 3px !important; padding: 4px 7px !important; }
-  .date-row { gap: 5px !important; font-size: 18px !important; }
-  .date-row input { width: 44px !important; font-size: 18px !important; }
-  .sign-row { flex-wrap: nowrap !important; font-size: 17px !important; gap: 2px !important; }
-  .applicant { width: 90px !important; }
-  .signature-canvas { height: 62px !important; }
-  .signature-tools { margin-top: 3px !important; }
+  .privacy-table input[type=checkbox] { width: 20px !important; height: 20px !important; }
+  .recipient { font-size: 18px !important; margin: 7px 12px !important; line-height: 1.3 !important; }
+  .signature-area { width: 50% !important; border-width: 4px !important; padding: 5px 8px 4px !important; }
+  .date-row { gap: 6px !important; font-size: 16px !important; }
+  .date-row input { width: 46px !important; font-size: 16px !important; }
+  .sign-row { flex-wrap: nowrap !important; font-size: 15px !important; gap: 4px !important; }
+  .applicant { flex: 1 1 auto !important; width: auto !important; min-width: 0 !important; font-size: 15px !important; }
+  .signature-guide { font-size: 22px !important; }
+  .signature-canvas { height: 65px !important; }
+  .signature-tools { margin-top: 4px !important; }
   .signature-tools button { min-height: 30px; font-size: 13px; padding: 3px 8px; }
   .action-buttons {
     width: calc(100vw - 20px) !important;
@@ -740,11 +705,9 @@ input[type=checkbox] {
   }
 }
 @media screen and (max-width: 380px) {
-  /* 작은 화면도 A4 전체를 한 장으로 축소하되 문서 내부 글자 크기는 유지 */
-  .paper { padding-left: 26px !important; padding-right: 26px !important; }
+  .paper { padding-left: 30px !important; padding-right: 30px !important; }
+  .privacy-table th, .privacy-table td { font-size: 12px !important; }
 }
-
-/* JPG는 변형 전 원본 A4 크기를 고해상도로 저장 */
 </style>
 </head>
 
@@ -765,11 +728,11 @@ input[type=checkbox] {
 
   <table class="main-table">
     <colgroup>
-      <col style="width:18%">
-      <col style="width:18%">
-      <col style="width:21%">
-      <col style="width:18%">
-      <col style="width:25%">
+      <col style="width:15%">
+      <col style="width:13%">
+      <col style="width:35%">
+      <col style="width:15%">
+      <col style="width:22%">
     </colgroup>
 
     <tr>
@@ -786,24 +749,24 @@ input[type=checkbox] {
       <td rowspan="2" class="gray">통행료<br>발생내용</td>
       <td class="gray">발생기간</td>
       <td><input class="field"></td>
-      <td class="gray">사     유</td>
+      <td class="gray">사 유</td>
       <td><input class="field"></td>
     </tr>
 
     <tr>
-      <td class="gray">건     수</td>
+      <td class="gray">건 수</td>
       <td><input class="field"></td>
-      <td class="gray">금     액</td>
+      <td class="gray">금 액</td>
       <td><input class="field"></td>
     </tr>
 
     <tr>
       <td class="gray">신청자</td>
-      <td class="gray">성   명</td>
+      <td class="gray">성 명</td>
       <td>
         <div class="dot-field">
           <span class="dot"></span>
-          <input class="dot-input" aria-label="성명">
+          <input class="dot-input" id="applicantName" aria-label="성명" autocomplete="name">
         </div>
       </td>
       <td class="gray">휴대폰 번호</td>
@@ -816,16 +779,16 @@ input[type=checkbox] {
     </tr>
   </table>
 
-<div class="description">
-    상기 차량 운행자는 「유료도로법」상 광안대교 통행료 면제 대상자로서위 기간동안 광안대교 홈페이지 등록을 통한 위치정보 서비스 또는 한국도로공사 감면단말기, 통합 복지카드 서비스를 통한 본인 탑승 여부 입증 방법 없이 운행하였습니다.
-향후 1년 이내 위와 같은 사실이 중복 발생할 경우 
+  <div class="description">
+    상기 차량 운행자는 「유료도로법」상 광안대교 통행료 면제 대상자로서 위 기간 동안 광안대교 홈페이지 등록을 통한 위치정보 서비스 또는 한국도로공사 감면단말기, 통합 복지카드 서비스를 통한 본인 탑승 여부 입증 방법 없이 운행하였습니다.
+    향후 1년 이내 위와 같은 사실이 중복 발생할 경우 
     <strong>
         <u style="font-size: calc(1em + 2pt);">
             본인 탑승 여부 확인 불가로 통행료가 부과된다는 것을
         </u>
     </strong>
-이해하였으며, 이에 동의합니다.
-</div>
+    이해하였으며, 이에 동의합니다.
+  </div>
 
   <div class="agree-top">
     <div class="agree-box">
@@ -839,15 +802,15 @@ input[type=checkbox] {
   <div class="privacy">
 
     <div class="description">
- <span style="font-size: calc(1em - 1pt);">
-      「개인정보 보호법」 제15조에 따라 개인정보를 수집·이용하고자 하는 경우에는 본인의 동의를 얻어야 합니다. 이와 관련하여 본인은 아래 동의서 내용을 이해하였으며, 부가통행료 안내 확인서와 관련하여 본인의 개인정보를 수집·이용하는 것에 동의합니다.
-</span>
+      <span style="font-size: calc(1em - 1pt);">
+        「개인정보 보호법」 제15조에 따라 개인정보를 수집·이용하고자 하는 경우에는 본인의 동의를 얻어야 합니다. 이와 관련하여 본인은 아래 동의서 내용을 이해하였으며, 광안대교 운행사실 확인서와 관련하여 본인의 개인정보를 수집·이용하는 것에 동의합니다.
+      </span>
     </div>
 
     <div class="privacy-title">
- <span style="font-size: calc(1em - 1pt);">    
- □ 개인정보 수집·이용에 대한 동의(필수)
-</span>
+      <span style="font-size: calc(1em - 1pt);">    
+        □ 개인정보 수집·이용에 대한 동의(필수)
+      </span>
     </div>
 
     <table class="privacy-table">
@@ -865,13 +828,13 @@ input[type=checkbox] {
         <th>수집 · 이용<br>목적</th>
         <th>수집이용하는<br>개인정보 항목</th>
         <th>개인정보 보유 및 이용 기간</th>
-        <th> <span style="font-size: calc(1em - 2pt);">동의를 거부할 권리 및 미동의에 따른 불이익 사항</span></th>
+        <th><span style="font-size: calc(1em - 2pt);">동의를 거부할 권리 및 미동의에 따른 불이익 사항</span></th>
         <th>동의 여부</th>
       </tr>
 
       <tr>
         <td>광안대교<br>운행사실확인서<br>정보</td>
-        <td> <span style="font-size: calc(1em - 2pt);">
+        <td><span style="font-size: calc(1em - 2pt);">
           통행료 정산, 운행 특이사항 등록, 고객응대 및 서비스 제공</span>
         </td>
         <td>
@@ -883,14 +846,13 @@ input[type=checkbox] {
         <td>
           작성일로부터 1년
         </td>
-        <td> <span style="font-size: calc(1em - 2pt);">
+        <td><span style="font-size: calc(1em - 2pt);">
           개인정보 수집·이용에 관한 동의는 거부할 수 있으며, 거부 시 광안대교 운행사실 확인서 등록 및 이용 불가능</span>
-
         </td>
         <td>
           <span class="dot"></span>
           <div>
-            <label><input type="checkbox" name="privacy" value="동의"> 동   의</label>
+            <label><input type="checkbox" name="privacy" value="동의"> 동 의</label>
           </div>
           <div>
             <label><input type="checkbox" name="privacy" value="미동의"> 미동의</label>
@@ -906,41 +868,38 @@ input[type=checkbox] {
 
     <div class="signature-area">
 
-<div class="date-row">
-  <input type="text" id="year" inputmode="numeric" maxlength="4" placeholder="" aria-label="년"> 년
-  <input type="text" id="month" inputmode="numeric" maxlength="2" placeholder="" aria-label="월"> 월
-  <input type="text" id="day" inputmode="numeric" maxlength="2" placeholder="" aria-label="일"> 일
-</div>
+      <div class="date-row">
+        <input type="text" id="year" inputmode="numeric" maxlength="4" placeholder="" aria-label="년"> 년
+        <input type="text" id="month" inputmode="numeric" maxlength="2" placeholder="" aria-label="월"> 월
+        <input type="text" id="day" inputmode="numeric" maxlength="2" placeholder="" aria-label="일"> 일
+      </div>
 
-<script>
-  window.addEventListener('DOMContentLoaded', () => {
-    const today = new Date();
+      <script>
+        window.addEventListener('DOMContentLoaded', () => {
+          const today = new Date();
+          const year = today.getFullYear();
+          const month = String(today.getMonth() + 1).padStart(2, '0');
+          const day = String(today.getDate()).padStart(2, '0');
 
-    const year = today.getFullYear();
-    // 한 자릿수일 경우 앞에 '0'을 채워 두 자릿수로 만듦 (예: 5 -> '05')
-    const month = String(today.getMonth() + 1).padStart(2, '0');
-    const day = String(today.getDate()).padStart(2, '0');
-
-    document.getElementById('year').value = year;
-    document.getElementById('month').value = month;
-    document.getElementById('day').value = day;
-  });
-</script>
+          document.getElementById('year').value = year;
+          document.getElementById('month').value = month;
+          document.getElementById('day').value = day;
+        });
+      </script>
 
       <div class="sign-row">
         <span>위 신청인</span>
-        <input class="applicant" type="text" placeholder="성  명">
+        <input class="applicant" id="signatureName" type="text" maxlength="40" placeholder="성명" aria-label="서명란 신청인 성명" readonly>
         <span>서명 또는 (인)</span>
       </div>
 
-      <canvas id="signature" class="signature-canvas"></canvas>
+      <div class="signature-pad" id="signaturePad">
+        <canvas id="signature" class="signature-canvas"></canvas>
+        <div class="signature-guide" aria-hidden="true">성명 정자로 기입 바랍니다.</div>
+      </div>
 
       <div class="signature-tools">
         <button type="button" onclick="clearSignature()">서명 지우기</button>
-      </div>
-
-      <div style="text-align:right">
-
       </div>
 
     </div>
@@ -953,7 +912,6 @@ input[type=checkbox] {
     이미지 저장
   </button>
 </div>
-
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 <script>
@@ -969,7 +927,6 @@ async function saveAsJpg() {
   const originalText = button.textContent;
   button.textContent = "이미지 생성 중...";
   try {
-    // 입력 내용과 서명 캔버스를 포함해 문서 본문만 JPG로 저장합니다.
     const canvasImage = await html2canvas(paper, {
       scale: Math.max(3, (window.devicePixelRatio || 1) * 2),
       backgroundColor: "#ffffff",
@@ -982,7 +939,7 @@ async function saveAsJpg() {
     });
 
     const link = document.createElement("a");
-    link.download = "운행사실_확인서_고화질.jpg";
+    link.download = "광안대교_운행사실_확인서.jpg";
     link.href = canvasImage.toDataURL("image/jpeg", 0.95);
     document.body.appendChild(link);
     link.click();
@@ -1003,6 +960,11 @@ const ctx = canvas.getContext("2d");
 
 let drawing = false;
 let signed = false;
+const signaturePad = document.getElementById("signaturePad");
+
+function updateSignatureGuide() {
+  signaturePad.classList.toggle("has-signature", signed);
+}
 
 function resizeCanvas() {
   const rect = canvas.getBoundingClientRect();
@@ -1039,6 +1001,7 @@ canvas.addEventListener("pointerdown", e => {
   e.preventDefault();
   drawing = true;
   signed = true;
+  updateSignatureGuide();
   canvas.setPointerCapture(e.pointerId);
   const p = getPosition(e);
   ctx.beginPath();
@@ -1063,9 +1026,13 @@ canvas.addEventListener("pointercancel", stopDrawing);
 function clearSignature() {
   ctx.clearRect(0, 0, canvas.width, canvas.height);
   signed = false;
+  updateSignatureGuide();
 }
 
-window.addEventListener("load", resizeCanvas);
+window.addEventListener("load", () => {
+  resizeCanvas();
+  updateSignatureGuide();
+});
 window.addEventListener("resize", resizeCanvas);
 
 // 동의와 미동의는 동시에 선택하지 않도록 설정
@@ -1079,7 +1046,6 @@ document.querySelectorAll('input[name="privacy"]').forEach(el => {
   });
 });
 </script>
-
 
 <script>
 (function fitA4ToMobile() {
@@ -1103,22 +1069,21 @@ document.querySelectorAll('input[name="privacy"]').forEach(el => {
 })();
 </script>
 
-
 <script>
-(function fitA4Page() {
-  function updateA4Scale() {
-    if (window.matchMedia("(max-width: 768px)").matches) {
-      const availableWidth = document.documentElement.clientWidth - 12;
-      const scale = availableWidth / 870;
-      document.documentElement.style.setProperty("--a4-scale", String(scale));
-    } else {
-      document.documentElement.style.removeProperty("--a4-scale");
-    }
-  }
-  updateA4Scale();
-  window.addEventListener("resize", updateA4Scale);
-  window.addEventListener("orientationchange", updateA4Scale);
-})();
+  // 상단 신청자 성명을 서명란 성명에 실시간으로 반영
+  window.addEventListener("DOMContentLoaded", () => {
+    const sourceName = document.getElementById("applicantName");
+    const signatureName = document.getElementById("signatureName");
+    if (!sourceName || !signatureName) return;
+
+    const syncName = () => {
+      signatureName.value = sourceName.value;
+    };
+
+    sourceName.addEventListener("input", syncName);
+    sourceName.addEventListener("change", syncName);
+    syncName();
+  });
 </script>
 
 </body>
