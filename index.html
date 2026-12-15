@@ -268,6 +268,10 @@ input[type=checkbox] {
   position: relative;
   width: 100%;
   margin-top: 4px;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+  touch-action: none;
 }
 .signature-canvas {
   display: block;
@@ -276,6 +280,10 @@ input[type=checkbox] {
   border: 1px solid #aaa;
   background: #fff;
   touch-action: none;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+  cursor: crosshair;
 }
 .signature-guide {
   position: absolute;
@@ -289,6 +297,7 @@ input[type=checkbox] {
   letter-spacing: 2px;
   pointer-events: none;
   user-select: none;
+  -webkit-user-select: none;
 }
 .signature-pad.has-signature .signature-guide {
   display: none;
@@ -599,7 +608,61 @@ input[type=checkbox] {
   }
 }
 @media print {
-  .action-buttons { display: none !important; }
+  .action-buttons,
+  .image-preview-modal { display: none !important; }
+}
+
+/* iOS 인앱 브라우저 등 다운로드 제한 환경용 이미지 미리보기 모달 */
+.image-preview-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: rgba(0, 0, 0, 0.78);
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+.image-preview-modal.open {
+  display: flex;
+}
+.image-preview-guide {
+  color: #fff;
+  font-size: 14px;
+  line-height: 1.5;
+  text-align: center;
+  margin-bottom: 10px;
+}
+.image-preview-box {
+  max-width: 100%;
+  max-height: 75vh;
+  overflow: auto;
+  background: #fff;
+  border-radius: 6px;
+  padding: 4px;
+}
+.image-preview-box img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+.image-preview-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 12px;
+}
+.image-preview-actions a,
+.image-preview-actions button {
+  background: #fff;
+  color: #111;
+  border: 0;
+  border-radius: 4px;
+  padding: 10px 18px;
+  font-size: 14px;
+  font-weight: bold;
+  text-decoration: none;
+  cursor: pointer;
 }
 
 /* 모바일에서도 A4 한 장 비율 유지 + 한 화면에 맞춤 */
@@ -728,11 +791,11 @@ input[type=checkbox] {
 
   <table class="main-table">
     <colgroup>
-      <col style="width:14%">
+      <col style="width:15%">
       <col style="width:13%">
       <col style="width:35%">
       <col style="width:15%">
-      <col style="width:23%">
+      <col style="width:22%">
     </colgroup>
 
     <tr>
@@ -913,8 +976,56 @@ input[type=checkbox] {
   </button>
 </div>
 
+<div class="image-preview-modal" id="imagePreviewModal" role="dialog" aria-modal="true" aria-label="저장할 이미지 미리보기">
+  <div class="image-preview-guide">
+    아이폰에서는 아래 이미지를 <strong>길게 눌러</strong><br>
+    <strong>'사진 앱에 저장'</strong>을 선택하시면 바로 저장됩니다.
+  </div>
+  <div class="image-preview-box">
+    <img id="imagePreviewImg" alt="광안대교 운행사실 확인서 이미지">
+  </div>
+  <div class="image-preview-actions">
+    <a id="imagePreviewDownload" download="광안대교_운행사실_확인서.jpg" href="#">파일로 저장</a>
+    <button type="button" onclick="closeImagePreview()">닫기</button>
+  </div>
+</div>
+
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 <script>
+let previewObjectUrl = null;
+
+function closeImagePreview() {
+  const modal = document.getElementById("imagePreviewModal");
+  modal.classList.remove("open");
+  if (previewObjectUrl) {
+    URL.revokeObjectURL(previewObjectUrl);
+    previewObjectUrl = null;
+  }
+}
+
+function openImagePreview(dataUrl, blobUrl) {
+  const modal = document.getElementById("imagePreviewModal");
+  const img = document.getElementById("imagePreviewImg");
+  const downloadLink = document.getElementById("imagePreviewDownload");
+  if (previewObjectUrl) {
+    URL.revokeObjectURL(previewObjectUrl);
+  }
+  previewObjectUrl = blobUrl || null;
+  img.src = dataUrl;
+  downloadLink.href = blobUrl || dataUrl;
+  modal.classList.add("open");
+}
+
+function canvasToJpegBlob(canvasEl, quality) {
+  return new Promise((resolve) => {
+    if (canvasEl.toBlob) {
+      canvasEl.toBlob((blob) => resolve(blob), "image/jpeg", quality);
+    } else {
+      resolve(null);
+    }
+  });
+}
+
 async function saveAsJpg() {
   const button = document.getElementById("saveJpgButton");
   const paper = document.querySelector(".paper");
@@ -927,23 +1038,72 @@ async function saveAsJpg() {
   const originalText = button.textContent;
   button.textContent = "이미지 생성 중...";
   try {
+    const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) ||
+      (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+    const captureScale = isIOS
+      ? 2.5
+      : Math.min(3, Math.max(2, window.devicePixelRatio || 2));
+
     const canvasImage = await html2canvas(paper, {
-      scale: Math.max(3, (window.devicePixelRatio || 1) * 2),
+      scale: captureScale,
       backgroundColor: "#ffffff",
       useCORS: true,
       logging: false,
       scrollX: 0,
       scrollY: 0,
-      windowWidth: paper.scrollWidth,
-      windowHeight: paper.scrollHeight
+      width: 870,
+      height: 1160,
+      windowWidth: 870,
+      windowHeight: 1160,
+      onclone: (clonedDoc) => {
+        const clonedFrame = clonedDoc.querySelector(".page-frame");
+        if (clonedFrame) {
+          clonedFrame.style.width = "870px";
+          clonedFrame.style.height = "1160px";
+          clonedFrame.style.margin = "0";
+        }
+        const clonedPaper = clonedDoc.querySelector(".paper");
+        if (clonedPaper) {
+          clonedPaper.style.transform = "none";
+          clonedPaper.style.margin = "0";
+        }
+      }
     });
 
+    const dataUrl = canvasImage.toDataURL("image/jpeg", 0.95);
+    const blob = await canvasToJpegBlob(canvasImage, 0.95);
+    const fileName = "광안대교_운행사실_확인서.jpg";
+
+    if (isIOS && blob) {
+      const file = new File([blob], fileName, { type: "image/jpeg" });
+      if (navigator.canShare && navigator.canShare({ files: [file] })) {
+        try {
+          await navigator.share({
+            files: [file],
+            title: "광안대교 운행사실 확인서"
+          });
+          return;
+        } catch (shareErr) {
+          if (shareErr && shareErr.name === "AbortError") {
+            return;
+          }
+        }
+      }
+      const blobUrl = URL.createObjectURL(blob);
+      openImagePreview(dataUrl, blobUrl);
+      return;
+    }
+
+    const blobUrl = blob ? URL.createObjectURL(blob) : null;
     const link = document.createElement("a");
-    link.download = "광안대교_운행사실_확인서.jpg";
-    link.href = canvasImage.toDataURL("image/jpeg", 0.95);
+    link.download = fileName;
+    link.href = blobUrl || dataUrl;
     document.body.appendChild(link);
     link.click();
     link.remove();
+    if (blobUrl) {
+      setTimeout(() => URL.revokeObjectURL(blobUrl), 10000);
+    }
   } catch (error) {
     console.error("JPG 저장 오류:", error);
     alert("JPG 저장 중 오류가 발생했습니다. 다시 시도해 주세요.");
@@ -960,68 +1120,123 @@ const ctx = canvas.getContext("2d");
 
 let drawing = false;
 let signed = false;
+let lastCssWidth = 0;
+let lastCssHeight = 0;
 const signaturePad = document.getElementById("signaturePad");
 
 function updateSignatureGuide() {
   signaturePad.classList.toggle("has-signature", signed);
 }
 
-function resizeCanvas() {
-  const rect = canvas.getBoundingClientRect();
-  const ratio = window.devicePixelRatio || 1;
-
-  const old = document.createElement("canvas");
-  old.width = canvas.width;
-  old.height = canvas.height;
-  old.getContext("2d").drawImage(canvas, 0, 0);
-
-  canvas.width = rect.width * ratio;
-  canvas.height = rect.height * ratio;
-
+function applyBrushStyle(ratio) {
   ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
   ctx.lineWidth = 2.5;
   ctx.lineCap = "round";
   ctx.lineJoin = "round";
   ctx.strokeStyle = "#000";
+  ctx.fillStyle = "#000";
+}
 
-  if (old.width && old.height && signed) {
-    ctx.drawImage(old, 0, 0, rect.width, rect.height);
+function resizeCanvas() {
+  const cssWidth = canvas.offsetWidth;
+  const cssHeight = canvas.offsetHeight;
+  if (!cssWidth || !cssHeight) return;
+  if (cssWidth === lastCssWidth && cssHeight === lastCssHeight) return;
+
+  const ratio = window.devicePixelRatio || 1;
+  let old = null;
+  if (canvas.width > 0 && canvas.height > 0 && signed) {
+    old = document.createElement("canvas");
+    old.width = canvas.width;
+    old.height = canvas.height;
+    old.getContext("2d").drawImage(canvas, 0, 0);
+  }
+
+  lastCssWidth = cssWidth;
+  lastCssHeight = cssHeight;
+  canvas.width = Math.round(cssWidth * ratio);
+  canvas.height = Math.round(cssHeight * ratio);
+
+  applyBrushStyle(ratio);
+
+  if (old) {
+    ctx.drawImage(old, 0, 0, cssWidth, cssHeight);
   }
 }
 
-function getPosition(e) {
+function getPosition(clientX, clientY) {
   const rect = canvas.getBoundingClientRect();
+  const scaleX = rect.width ? canvas.offsetWidth / rect.width : 1;
+  const scaleY = rect.height ? canvas.offsetHeight / rect.height : 1;
   return {
-    x: e.clientX - rect.left,
-    y: e.clientY - rect.top
+    x: (clientX - rect.left) * scaleX,
+    y: (clientY - rect.top) * scaleY
   };
 }
 
-canvas.addEventListener("pointerdown", e => {
-  e.preventDefault();
+function startStroke(clientX, clientY) {
+  resizeCanvas();
   drawing = true;
   signed = true;
   updateSignatureGuide();
-  canvas.setPointerCapture(e.pointerId);
-  const p = getPosition(e);
+  const p = getPosition(clientX, clientY);
   ctx.beginPath();
   ctx.moveTo(p.x, p.y);
-});
-
-canvas.addEventListener("pointermove", e => {
-  if (!drawing) return;
-  e.preventDefault();
-  const p = getPosition(e);
-  ctx.lineTo(p.x, p.y);
+  ctx.lineTo(p.x + 0.01, p.y + 0.01);
   ctx.stroke();
-});
-
-function stopDrawing() {
-  drawing = false;
 }
 
-canvas.addEventListener("pointerup", stopDrawing);
-canvas.addEventListener("pointercancel", stopDrawing);
+function moveStroke(clientX, clientY) {
+  if (!drawing) return;
+  const p = getPosition(clientX, clientY);
+  ctx.lineTo(p.x, p.y);
+  ctx.stroke();
+}
+
+function stopDrawing() {
+  if (!drawing) return;
+  drawing = false;
+  ctx.closePath();
+}
+
+// iOS Safari / 인앱 브라우저 호환 터치 이벤트 (스크롤·줌 차단)
+canvas.addEventListener("touchstart", e => {
+  if (e.touches.length > 1) return;
+  e.preventDefault();
+  const t = e.touches[0];
+  startStroke(t.clientX, t.clientY);
+}, { passive: false });
+
+canvas.addEventListener("touchmove", e => {
+  if (!drawing || e.touches.length > 1) return;
+  e.preventDefault();
+  const t = e.touches[0];
+  moveStroke(t.clientX, t.clientY);
+}, { passive: false });
+
+canvas.addEventListener("touchend", e => {
+  e.preventDefault();
+  stopDrawing();
+}, { passive: false });
+
+canvas.addEventListener("touchcancel", e => {
+  e.preventDefault();
+  stopDrawing();
+}, { passive: false });
+
+// PC 마우스 이벤트
+canvas.addEventListener("mousedown", e => {
+  if (e.button !== 0) return;
+  e.preventDefault();
+  startStroke(e.clientX, e.clientY);
+});
+
+canvas.addEventListener("mousemove", e => {
+  if (!drawing) return;
+  moveStroke(e.clientX, e.clientY);
+});
+
+window.addEventListener("mouseup", stopDrawing);
 
 function clearSignature() {
   ctx.clearRect(0, 0, canvas.width, canvas.height);
@@ -1029,6 +1244,10 @@ function clearSignature() {
   updateSignatureGuide();
 }
 
+window.addEventListener("DOMContentLoaded", () => {
+  resizeCanvas();
+  updateSignatureGuide();
+});
 window.addEventListener("load", () => {
   resizeCanvas();
   updateSignatureGuide();
