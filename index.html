@@ -127,7 +127,7 @@ table {
   border: 0;
   outline: none;
   font-weight: bold;
-  font-size: 18px;
+  font-size: 20px;
   background: transparent;
 }
 
@@ -197,6 +197,16 @@ input[type=checkbox] {
 .privacy-table input[type=checkbox] {
   width: 23px;
   height: 23px;
+}
+
+.privacy-option-row label {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  cursor: pointer;
+  padding: 2px 4px;
+  -webkit-tap-highlight-color: transparent;
 }
 
 /* 수신처 */
@@ -609,7 +619,8 @@ input[type=checkbox] {
 }
 @media print {
   .action-buttons,
-  .image-preview-modal { display: none !important; }
+  .image-preview-modal,
+  .notice-popup-modal { display: none !important; }
 }
 
 /* iOS 인앱 브라우저 등 다운로드 제한 환경용 이미지 미리보기 모달 */
@@ -663,6 +674,52 @@ input[type=checkbox] {
   font-weight: bold;
   text-decoration: none;
   cursor: pointer;
+}
+
+/* 아이폰 Safari / 인앱 브라우저 호환 커스텀 알림 팝업 (미동의 안내) */
+.notice-popup-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 2147483647;
+  background: rgba(0, 0, 0, 0.6);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  -webkit-transform: translateZ(0);
+  transform: translateZ(0);
+}
+.notice-popup-modal.open {
+  display: flex;
+}
+.notice-popup-card {
+  width: 100%;
+  max-width: 300px;
+  background: #fff;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+  text-align: center;
+}
+.notice-popup-message {
+  padding: 26px 20px;
+  font-size: 17px;
+  font-weight: bold;
+  color: #111;
+  line-height: 1.4;
+}
+.notice-popup-btn {
+  display: block;
+  width: 100%;
+  padding: 14px;
+  border: 0;
+  border-top: 1px solid #e5e5e5;
+  background: #111;
+  color: #fff;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
 }
 
 /* 모바일에서도 A4 한 장 비율 유지 + 한 화면에 맞춤 */
@@ -914,11 +971,11 @@ input[type=checkbox] {
         </td>
         <td>
           <span class="dot"></span>
-          <div>
-            <label><input type="checkbox" name="privacy" value="동의"> 동 의</label>
+          <div class="privacy-option-row">
+            <label><input type="checkbox" name="privacy" id="privacyAgree" value="동의"> 동 의</label>
           </div>
-          <div>
-            <label><input type="checkbox" name="privacy" value="미동의"> 미동의</label>
+          <div class="privacy-option-row">
+            <label id="privacyDisagreeLabel"><input type="checkbox" name="privacy" id="privacyDisagree" value="미동의"> 미동의</label>
           </div>
         </td>
       </tr>
@@ -990,9 +1047,30 @@ input[type=checkbox] {
   </div>
 </div>
 
+<!-- 아이폰/모바일 호환 안내 팝업 모달 -->
+<div class="notice-popup-modal" id="noticePopupModal" role="alertdialog" aria-modal="true" aria-labelledby="noticePopupMessage">
+  <div class="notice-popup-card">
+    <div class="notice-popup-message" id="noticePopupMessage">동의만 가능합니다.</div>
+    <button type="button" class="notice-popup-btn" onclick="closeNoticePopup()">확인</button>
+  </div>
+</div>
+
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 <script>
 let previewObjectUrl = null;
+
+function openNoticePopup(message) {
+  const modal = document.getElementById("noticePopupModal");
+  const msgEl = document.getElementById("noticePopupMessage");
+  if (msgEl && message) msgEl.textContent = message;
+  if (modal) modal.classList.add("open");
+}
+
+function closeNoticePopup() {
+  const modal = document.getElementById("noticePopupModal");
+  if (modal) modal.classList.remove("open");
+}
+
 
 function closeImagePreview() {
   const modal = document.getElementById("imagePreviewModal");
@@ -1030,7 +1108,7 @@ async function saveAsJpg() {
   const button = document.getElementById("saveJpgButton");
   const paper = document.querySelector(".paper");
   if (typeof html2canvas === "undefined") {
-    alert("JPG 저장 기능을 불러오지 못했습니다. 인터넷 연결을 확인한 뒤 다시 시도해 주세요.");
+    openNoticePopup("JPG 저장 기능을 불러오지 못했습니다. 인터넷 연결을 확인한 뒤 다시 시도해 주세요.");
     return;
   }
 
@@ -1106,7 +1184,7 @@ async function saveAsJpg() {
     }
   } catch (error) {
     console.error("JPG 저장 오류:", error);
-    alert("JPG 저장 중 오류가 발생했습니다. 다시 시도해 주세요.");
+    openNoticePopup("JPG 저장 중 오류가 발생했습니다. 다시 시도해 주세요.");
   } finally {
     button.disabled = false;
     button.textContent = originalText;
@@ -1254,15 +1332,28 @@ window.addEventListener("load", () => {
 });
 window.addEventListener("resize", resizeCanvas);
 
-// 동의와 미동의는 동시에 선택하지 않도록 설정
+// 동의 / 미동의 처리 (iOS Safari·인앱 브라우저 호환)
 document.querySelectorAll('input[name="privacy"]').forEach(el => {
   el.addEventListener("change", () => {
-    if (el.checked) {
-      document.querySelectorAll('input[name="privacy"]').forEach(other => {
-        if (other !== el) other.checked = false;
-      });
+    if (!el.checked) return;
+
+    if (el.value === "미동의") {
+      el.checked = false;
+      openNoticePopup("동의만 가능합니다.");
+      return;
     }
+
+    document.querySelectorAll('input[name="privacy"]').forEach(other => {
+      if (other !== el) other.checked = false;
+    });
   });
+});
+
+// 팝업 배경 클릭 시 닫기
+document.getElementById("noticePopupModal").addEventListener("click", (e) => {
+  if (e.target.id === "noticePopupModal") {
+    closeNoticePopup();
+  }
 });
 </script>
 
