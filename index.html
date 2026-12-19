@@ -85,6 +85,7 @@ table {
   border: 1px solid #222;
   height: 24px;
   padding: 2px;
+  vertical-align: middle;
 }
 
 .gray {
@@ -127,8 +128,22 @@ table {
   border: 0;
   outline: none;
   font-weight: bold;
-  font-size: 18px;
+  font-size: 20px;
   background: transparent;
+}
+
+/* 성명 두 줄 처리용 textarea */
+.dot-input.name-textarea {
+  height: auto;
+  min-height: 32px;
+  line-height: 1.15;
+  padding: 4px 0;
+  resize: none;
+  overflow: hidden;
+  white-space: pre-wrap;
+  word-break: break-word;
+  overflow-wrap: anywhere;
+  font-family: inherit;
 }
 
 /* 체크박스 */
@@ -158,7 +173,7 @@ input[type=checkbox] {
 /* 설명 */
 .description {
   font-size: 20px;
-  line-height: 1.5;
+  line-height: 1.38;
   text-align: justify;
   padding: 0 14px;
 }
@@ -248,7 +263,7 @@ input[type=checkbox] {
 .sign-row {
   display: flex;
   flex-wrap: nowrap;
-  align-items: center;
+  align-items: flex-end;
   justify-content: space-between;
   gap: 6px;
   font-size: 19px;
@@ -260,18 +275,32 @@ input[type=checkbox] {
 .sign-row span {
   white-space: nowrap;
   flex-shrink: 0;
+  line-height: 1.3;
 }
 
+.applicant.multiline-left {
+  text-align: left;
+}
 .applicant {
   flex: 1 1 auto;
   width: auto;
   min-width: 0;
+  min-height: 30px;
+  line-height: 1.2;
+  padding: 2px 4px;
   border: 0;
   border-bottom: 1px solid black;
   font-size: 19px;
   font-weight: bold;
   text-align: center;
   outline: none;
+  resize: none;
+  overflow: hidden;
+  white-space: pre-wrap;
+  word-break: break-word;
+  overflow-wrap: anywhere;
+  font-family: inherit;
+  background: transparent;
 }
 
 .signature-pad {
@@ -347,7 +376,6 @@ input[type=checkbox] {
     overflow: visible;
   }
 
-  /* 제목 */
   .header {
     display: flex;
     flex-direction: column;
@@ -373,7 +401,6 @@ input[type=checkbox] {
     margin: 18px 3px 10px;
   }
 
-  /* 메인 표 */
   .main-table {
     width: 100%;
     table-layout: fixed;
@@ -388,10 +415,8 @@ input[type=checkbox] {
     overflow-wrap: anywhere;
   }
 
-  /* 모든 주요 입력창 확대 */
   .field,
-  .dot-input,
-  .applicant,
+  .dot-input:not(.name-textarea),
   .date-row input {
     font-size: 16px !important;
     min-height: 42px;
@@ -424,7 +449,6 @@ input[type=checkbox] {
     padding: 0 4px;
   }
 
-  /* 체크박스 */
   input[type=checkbox] {
     width: 22px;
     height: 22px;
@@ -442,7 +466,6 @@ input[type=checkbox] {
     padding: 6px 10px;
   }
 
-  /* 개인정보 표 */
   .privacy {
     padding: 6px;
   }
@@ -478,7 +501,6 @@ input[type=checkbox] {
     line-height: 1.6;
   }
 
-  /* 서명 */
   .signature-area {
     width: 100%;
     min-width: 0;
@@ -500,7 +522,10 @@ input[type=checkbox] {
     flex-wrap: nowrap;
   }
 
-  .applicant {
+  .applicant.multiline-left {
+  text-align: left;
+}
+.applicant {
     width: 85px;
   }
 
@@ -520,27 +545,11 @@ input[type=checkbox] {
   }
 }
 
-/* 작은 스마트폰 */
 @media screen and (max-width: 380px) {
-
-  .paper {
-    padding: 14px 6px;
-  }
-
-  .header h1 {
-    font-size: 19px;
-  }
-
-  .main-table td {
-    font-size: 10px;
-  }
-
-  .privacy-table th,
-  .privacy-table td {
-    font-size: 9px;
-    padding: 4px 1px;
-  }
-
+  .paper { padding: 14px 6px; }
+  .header h1 { font-size: 19px; }
+  .main-table td { font-size: 10px; }
+  .privacy-table th, .privacy-table td { font-size: 9px; padding: 4px 1px; }
 }
 
 /* =================================
@@ -548,7 +557,6 @@ input[type=checkbox] {
 ================================= */
 
 @media print {
-
   @page {
     size: A4 portrait;
     margin: 0;
@@ -623,7 +631,6 @@ input[type=checkbox] {
   .notice-popup-modal { display: none !important; }
 }
 
-/* iOS 인앱 브라우저 등 다운로드 제한 환경용 이미지 미리보기 모달 */
 .image-preview-modal {
   position: fixed;
   inset: 0;
@@ -676,7 +683,6 @@ input[type=checkbox] {
   cursor: pointer;
 }
 
-/* 아이폰 Safari / 인앱 브라우저 호환 커스텀 알림 팝업 (미동의 안내) */
 .notice-popup-modal {
   position: fixed;
   inset: 0;
@@ -754,14 +760,13 @@ input[type=checkbox] {
     min-height: 1160px !important;
     height: 1160px !important;
     margin: 0 !important;
-    padding: 40px 30px !important;
+    padding: 28px 30px 24px !important;
     border: 1px solid #bbb !important;
     box-shadow: 0 1px 5px rgba(0,0,0,.08) !important;
     overflow: hidden !important;
     transform: scale(var(--fit-scale, 0.4));
     transform-origin: top left;
   }
-  /* 기존 A4 배치 유지 */
   .header {
     flex-direction: row !important;
     align-items: center !important;
@@ -775,19 +780,25 @@ input[type=checkbox] {
     line-height: 1.3 !important;
     text-align: right !important;
   }
-  .section-title { font-size: 18px !important; margin: 16px 15px 8px !important; }
-  .main-table { border-width: 5px !important; font-size: 16px !important; margin-bottom: 14px !important; }
+  .section-title { font-size: 18px !important; margin: 12px 15px 6px !important; }
+  .main-table { border-width: 5px !important; font-size: 16px !important; margin-bottom: 10px !important; }
   .main-table td { height: 24px !important; padding: 2px !important; font-size: 16px !important; }
-  .field, .dot-input, .applicant, .date-row input {
+  .field, .dot-input:not(.name-textarea), .date-row input {
     min-height: 0 !important;
     height: 32px !important;
     font-size: inherit !important;
     padding: 0 2px !important;
   }
+  .dot-input.name-textarea {
+    min-height: 32px !important;
+    font-size: inherit !important;
+    line-height: 1.15 !important;
+    padding: 3px 2px !important;
+  }
   .dot-field { gap: 8px !important; padding: 0 5px !important; }
   .dot { flex: 0 0 18px !important; width: 18px !important; height: 18px !important; }
-  .description { font-size: 15px !important; line-height: 1.6 !important; padding: 0 14px !important; }
-  .agree-top { margin: 8px 10px 12px !important; font-size: 16px !important; }
+  .description { font-size: 15px !important; line-height: 1.4 !important; padding: 0 14px !important; }
+  .agree-top { margin: 6px 10px 8px !important; font-size: 16px !important; }
   .agree-box { border-width: 5px !important; padding: 5px 18px !important; }
   input[type=checkbox] { width: 20px !important; height: 20px !important; min-height: 20px !important; }
   .privacy { padding: 5px 13px 8px !important; }
@@ -886,7 +897,14 @@ input[type=checkbox] {
       <td>
         <div class="dot-field">
           <span class="dot"></span>
-          <input class="dot-input" id="applicantName" aria-label="성명" autocomplete="name">
+          <textarea
+            class="dot-input name-textarea"
+            id="applicantName"
+            rows="1"
+            maxlength="50"
+            aria-label="성명"
+            autocomplete="name"
+          ></textarea>
         </div>
       </td>
       <td class="gray">휴대폰 번호</td>
@@ -1009,7 +1027,15 @@ input[type=checkbox] {
 
       <div class="sign-row">
         <span>위 신청인</span>
-        <input class="applicant" id="signatureName" type="text" maxlength="40" placeholder="성명" aria-label="서명란 신청인 성명" readonly>
+        <textarea
+          class="applicant"
+          id="signatureName"
+          rows="1"
+          maxlength="50"
+          placeholder="성명"
+          aria-label="서명란 신청인 성명"
+          readonly
+        ></textarea>
         <span>서명 또는 (인)</span>
       </div>
 
@@ -1047,7 +1073,6 @@ input[type=checkbox] {
   </div>
 </div>
 
-<!-- 아이폰/모바일 호환 안내 팝업 모달 -->
 <div class="notice-popup-modal" id="noticePopupModal" role="alertdialog" aria-modal="true" aria-labelledby="noticePopupMessage">
   <div class="notice-popup-card">
     <div class="notice-popup-message" id="noticePopupMessage">동의만 가능합니다.</div>
@@ -1070,7 +1095,6 @@ function closeNoticePopup() {
   const modal = document.getElementById("noticePopupModal");
   if (modal) modal.classList.remove("open");
 }
-
 
 function closeImagePreview() {
   const modal = document.getElementById("imagePreviewModal");
@@ -1130,21 +1154,78 @@ async function saveAsJpg() {
       scrollX: 0,
       scrollY: 0,
       width: 870,
-      height: 1160,
+      height: Math.max(1160, paper.scrollHeight),
       windowWidth: 870,
-      windowHeight: 1160,
+      windowHeight: Math.max(1160, paper.scrollHeight),
       onclone: (clonedDoc) => {
         const clonedFrame = clonedDoc.querySelector(".page-frame");
         if (clonedFrame) {
           clonedFrame.style.width = "870px";
-          clonedFrame.style.height = "1160px";
+          clonedFrame.style.height = "auto";
+          clonedFrame.style.minHeight = "1160px";
           clonedFrame.style.margin = "0";
+          clonedFrame.style.transform = "none";
         }
         const clonedPaper = clonedDoc.querySelector(".paper");
         if (clonedPaper) {
           clonedPaper.style.transform = "none";
           clonedPaper.style.margin = "0";
+          clonedPaper.style.width = "870px";
+          clonedPaper.style.height = "auto";
+          clonedPaper.style.minHeight = "1160px";
+          clonedPaper.style.overflow = "visible";
         }
+
+        // html2canvas는 모바일/스케일 환경에서 <textarea>의 줄바꿈/내용이 잘리거나 누락되는 문제가 있어
+        // 캡처용 복제 DOM에서는 동일한 스타일의 <div>로 치환해 100% 표시되도록 처리
+        const replaceTextareaWithDiv = (clonedEl, liveValue) => {
+          if (!clonedEl) return;
+          const div = clonedDoc.createElement("div");
+          const cs = clonedDoc.defaultView.getComputedStyle(clonedEl);
+          div.className = clonedEl.className;
+          div.textContent = liveValue;
+          div.style.width = "100%";
+          div.style.minWidth = "0";
+          div.style.height = "auto";
+          div.style.minHeight = cs.minHeight || "30px";
+          div.style.lineHeight = cs.lineHeight || "1.2";
+          div.style.padding = cs.padding || "2px 4px";
+          div.style.fontFamily = cs.fontFamily;
+          div.style.fontSize = cs.fontSize;
+          div.style.fontWeight = cs.fontWeight;
+          div.style.color = cs.color || "#111";
+          div.style.textAlign = clonedEl.classList.contains("multiline-left") ? "left" : (cs.textAlign || "center");
+          div.style.border = cs.border;
+          div.style.borderBottom = cs.borderBottom;
+          div.style.background = "transparent";
+          div.style.whiteSpace = "pre-wrap";
+          div.style.wordBreak = "break-word";
+          div.style.overflowWrap = "anywhere";
+          div.style.overflow = "visible";
+          div.style.boxSizing = "border-box";
+          div.style.display = "block";
+          clonedEl.replaceWith(div);
+        };
+
+        const liveNameEl = document.getElementById("applicantName");
+        const liveNameValue = liveNameEl ? liveNameEl.value.replace(/[\r\n]+/g, " ") : "";
+
+        replaceTextareaWithDiv(clonedDoc.getElementById("applicantName"), liveNameValue);
+        replaceTextareaWithDiv(clonedDoc.getElementById("signatureName"), liveNameValue);
+
+        // 일반 <input> 값도 복제 DOM에서 확실히 반영
+        const origInputs = document.querySelectorAll("input");
+        const clonedInputs = clonedDoc.querySelectorAll("input");
+        origInputs.forEach((orig, idx) => {
+          const cloned = clonedInputs[idx];
+          if (!cloned) return;
+          if (orig.type === "checkbox" || orig.type === "radio") {
+            cloned.checked = orig.checked;
+          } else {
+            cloned.value = orig.value;
+            cloned.setAttribute("value", orig.value);
+          }
+        });
       }
     });
 
@@ -1277,7 +1358,6 @@ function stopDrawing() {
   ctx.closePath();
 }
 
-// iOS Safari / 인앱 브라우저 호환 터치 이벤트 (스크롤·줌 차단)
 canvas.addEventListener("touchstart", e => {
   if (e.touches.length > 1) return;
   e.preventDefault();
@@ -1302,7 +1382,6 @@ canvas.addEventListener("touchcancel", e => {
   stopDrawing();
 }, { passive: false });
 
-// PC 마우스 이벤트
 canvas.addEventListener("mousedown", e => {
   if (e.button !== 0) return;
   e.preventDefault();
@@ -1332,7 +1411,6 @@ window.addEventListener("load", () => {
 });
 window.addEventListener("resize", resizeCanvas);
 
-// 동의 / 미동의 처리 (iOS Safari·인앱 브라우저 호환)
 document.querySelectorAll('input[name="privacy"]').forEach(el => {
   el.addEventListener("change", () => {
     if (!el.checked) return;
@@ -1349,7 +1427,6 @@ document.querySelectorAll('input[name="privacy"]').forEach(el => {
   });
 });
 
-// 팝업 배경 클릭 시 닫기
 document.getElementById("noticePopupModal").addEventListener("click", (e) => {
   if (e.target.id === "noticePopupModal") {
     closeNoticePopup();
@@ -1380,18 +1457,48 @@ document.getElementById("noticePopupModal").addEventListener("click", (e) => {
 </script>
 
 <script>
-  // 상단 신청자 성명을 서명란 성명에 실시간으로 반영
+  // 상단 신청자 성명을 서명란 성명에 실시간으로 반영 + 자동 높이 조절(두 줄 처리)
   window.addEventListener("DOMContentLoaded", () => {
     const sourceName = document.getElementById("applicantName");
     const signatureName = document.getElementById("signatureName");
     if (!sourceName || !signatureName) return;
 
-    const syncName = () => {
-      signatureName.value = sourceName.value;
+    const autoResizeTextarea = (el, minHeight) => {
+      el.style.height = "auto";
+      const nextHeight = Math.max(minHeight, el.scrollHeight);
+      el.style.height = `${nextHeight}px`;
     };
 
+    const syncName = () => {
+      const normalized = sourceName.value.replace(/[\r\n]+/g, " ");
+      if (sourceName.value !== normalized) {
+        const pos = sourceName.selectionStart;
+        sourceName.value = normalized;
+        if (typeof pos === "number") {
+          sourceName.setSelectionRange(pos, pos);
+        }
+      }
+      signatureName.value = normalized;
+      signatureName.textContent = normalized;
+      autoResizeTextarea(sourceName, 32);
+      autoResizeTextarea(signatureName, 30);
+
+      const isMultiLine =
+        signatureName.scrollHeight > 44 ||
+        sourceName.scrollHeight > 46 ||
+        normalized.length > 18;
+      signatureName.classList.toggle("multiline-left", isMultiLine);
+    };
+
+    sourceName.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") e.preventDefault();
+    });
     sourceName.addEventListener("input", syncName);
     sourceName.addEventListener("change", syncName);
+    window.addEventListener("resize", () => {
+      autoResizeTextarea(sourceName, 32);
+      autoResizeTextarea(signatureName, 30);
+    });
     syncName();
   });
 </script>
